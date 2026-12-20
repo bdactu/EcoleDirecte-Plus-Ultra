@@ -1,0 +1,13 @@
+
+{
+  "name": "EcoleDirecte Plus Ultra",
+  "short_name": "Ultra",
+  "description": "Ton espace scolaire.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f5f8",
+  "theme_color": "#f5c400",
+  "icons": []
+}
