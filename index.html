@@ -1,0 +1,712 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5c400">
+<meta name="description" content="EcoleDirecte Plus Ultra">
+<link rel="manifest" href="/manifest.webmanifest">
+<title>EcoleDirecte Plus Ultra</title>
+
+<style>
+:root{
+ --yellow:#f5c400;
+ --bg:#f4f5f8;
+ --panel:rgba(255,255,255,.82);
+ --text:#202124;
+ --muted:#777;
+ --border:rgba(0,0,0,.08);
+ --font:Arial,sans-serif;
+ --shadow:0 8px 30px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:var(--font);transition:.2s;
+}
+body.dark{
+ --bg:#17191e;--panel:rgba(40,42,49,.9);
+ --text:#f4f4f4;--muted:#aaa;
+ --border:rgba(255,255,255,.1);
+ --shadow:0 8px 30px rgba(0,0,0,.25);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.glass{
+ background:var(--panel);
+ backdrop-filter:blur(20px);
+ -webkit-backdrop-filter:blur(20px);
+ border:1px solid var(--border);
+ border-radius:18px;
+ box-shadow:var(--shadow);
+}
+header{
+ height:68px;position:sticky;top:0;z-index:10;
+ background:var(--panel);backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--border);
+ display:flex;align-items:center;padding:0 20px;gap:12px;
+}
+.logo{
+ width:43px;height:43px;border-radius:14px;
+ background:linear-gradient(145deg,#ffe66c,#e8b700);
+ display:grid;place-items:center;
+ font-weight:900;color:#222;font-size:19px;
+}
+.brand{font-weight:800;font-size:16px}
+.version{font-size:10px;color:var(--muted)}
+.spacer{flex:1}
+.iconbtn{
+ border:0;background:transparent;color:var(--text);
+ padding:10px;border-radius:12px;
+}
+#layout{display:flex;min-height:calc(100vh - 68px)}
+aside{
+ width:245px;flex-shrink:0;padding:16px 11px;
+ background:var(--panel);border-right:1px solid var(--border);
+}
+.navlabel{
+ padding:14px 12px 7px;font-size:10px;
+ color:var(--muted);text-transform:uppercase;
+ letter-spacing:1px;font-weight:bold;
+}
+.nav{
+ display:flex;align-items:center;gap:12px;
+ width:100%;padding:12px;border:0;
+ background:transparent;color:var(--text);
+ border-radius:12px;text-align:left;
+ font-size:13px;margin:2px 0;
+}
+.nav:hover,.nav.active{background:#f5c40025}
+.nav.active{border-left:3px solid var(--yellow);font-weight:bold}
+.navicon{width:20px;text-align:center;font-size:17px}
+main{flex:1;min-width:0;padding:26px;max-width:1450px;margin:auto;width:100%}
+h1{font-size:27px;margin:0 0 7px}
+h2{font-size:18px;margin:0 0 15px}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:23px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{padding:19px;margin-bottom:15px;min-width:0}
+.stat{font-size:28px;font-weight:800;margin:10px 0}
+.small{font-size:12px;color:var(--muted)}
+.btn{
+ border:0;background:var(--yellow);color:#242424;
+ border-radius:11px;padding:11px 15px;font-weight:bold;
+}
+.btn.secondary{
+ background:var(--panel);color:var(--text);
+ border:1px solid var(--border);
+}
+.btn.danger{background:#ffe0e0;color:#a00000}
+.field{
+ display:block;width:100%;padding:12px;
+ border:1px solid var(--border);border-radius:11px;
+ background:var(--panel);color:var(--text);
+ margin:8px 0 14px;outline:none;
+}
+.field:focus{border-color:#e4b800}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.item{
+ padding:13px 0;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.item:last-child{border:0}
+.pill,.tag{
+ display:inline-block;padding:6px 9px;border-radius:20px;
+ background:#f5c40025;font-size:11px;font-weight:bold;
+}
+.tag.green{background:#d9f6e3;color:#08783a}
+.tag.orange{background:#fff0c9;color:#956400}
+.progress{height:8px;border-radius:20px;background:var(--border);overflow:hidden}
+.progress span{height:100%;display:block;background:var(--yellow)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:12px 8px;border-bottom:1px solid var(--border)}
+th{font-size:11px;color:var(--muted)}
+.streak{
+ background:linear-gradient(135deg,#402016,#a83d13,#f58b16);
+ color:white;position:relative;overflow:hidden;
+}
+.streak .small{color:#ffe1bf}
+.flame{position:absolute;right:17px;top:12px;font-size:48px}
+.lesson{
+ padding:13px;border-left:4px solid var(--yellow);
+ background:#f5c40017;border-radius:9px;
+}
+.day{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0}
+#login{
+ position:fixed;inset:0;z-index:50;
+ background:var(--bg);display:grid;place-items:center;padding:20px;
+}
+.loginbox{width:min(410px,100%);padding:30px;text-align:center}
+.loginlogo{width:68px;height:68px;margin:0 auto 15px;font-size:24px}
+.hidden{display:none!important}
+.modal{
+ position:fixed;inset:0;z-index:80;background:#0007;
+ display:grid;place-items:center;padding:20px;
+}
+.modalbox{width:min(430px,100%);padding:25px}
+.checkbox{display:flex;align-items:center;gap:9px;font-size:12px;margin:16px 0}
+footer{
+ text-align:center;color:var(--muted);font-size:11px;
+ padding:25px;line-height:2;
+}
+footer a{color:inherit}
+#toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ z-index:100;background:#252525;color:white;
+ padding:12px 18px;border-radius:12px;font-size:13px;display:none;
+}
+.mobilebar{display:none}
+@media(max-width:850px){
+ aside{width:70px;padding:10px 6px}
+ .nav{justify-content:center;padding:13px 3px}
+ .nav span:not(.navicon),.navlabel{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main{padding:18px}
+}
+@media(max-width:550px){
+ aside{display:none}
+ main{padding:15px}
+ .grid{grid-template-columns:1fr}
+ .mobilebar{
+ display:flex;position:fixed;bottom:0;left:0;right:0;
+ z-index:20;overflow-x:auto;background:var(--panel);
+ backdrop-filter:blur(20px);border-top:1px solid var(--border);
+ padding:6px;gap:3px;
+ }
+ .mobilebar button{
+ flex:0 0 62px;background:transparent;border:0;
+ color:var(--text);font-size:10px;padding:6px 2px;
+ }
+ .mobilebar b{display:block;font-size:19px;margin-bottom:3px}
+ footer{padding-bottom:90px}
+}
+</style>
+</head>
+
+<body>
+
+<section id="login">
+ <div class="glass loginbox">
+  <div class="logo loginlogo">ED+</div>
+  <h1>EcoleDirecte Plus Ultra</h1>
+  <p class="subtitle">Ton espace scolaire, autrement.</p>
+  <form id="loginForm">
+   <input class="field" id="username" placeholder="Identifiant" required>
+   <input class="field" id="password" type="password" placeholder="Mot de passe" required>
+   <button class="btn" style="width:100%">Se connecter →</button>
+  </form>
+  <p class="small" id="loginError"></p>
+  <p class="small">Compte de démonstration : guest / secret</p>
+  <p class="small">VERSION 1.1.0</p>
+ </div>
+</section>
+
+<div class="modal hidden" id="installModal">
+ <div class="glass modalbox">
+  <div class="row">
+   <div class="logo">ED+</div>
+   <div><b>Installer l'application ?</b><div class="small">EcoleDirecte Plus Ultra</div></div>
+  </div>
+  <p>Retrouve Ultra directement depuis ton écran d'accueil.</p>
+  <label class="checkbox">
+   <input type="checkbox" id="neverInstall">
+   Ne plus afficher ce message
+  </label>
+  <div class="row">
+   <button class="btn secondary" onclick="answerInstall(false)">Non</button>
+   <button class="btn" onclick="answerInstall(true)">Oui</button>
+  </div>
+ </div>
+</div>
+
+<div id="app" class="hidden">
+ <header>
+  <div class="logo">ED+</div>
+  <div>
+   <div class="brand">EcoleDirecte Plus Ultra</div>
+   <div class="version">VERSION 1.1.0</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="iconbtn" onclick="navigate('Paramètres')">⚙️</button>
+  <button class="iconbtn" onclick="logout()">↪</button>
+ </header>
+ <div id="layout">
+  <aside id="sidebar"></aside>
+  <main id="content"></main>
+ </div>
+ <div class="mobilebar" id="mobilebar"></div>
+ <footer>
+  Ce site est codé avec <a href="https://chatgpt.com">ChatGPT</a>,
+  le code est hébergé sur <a href="https://github.com">GitHub</a>
+  et le site est hébergé avec <a href="https://vercel.com">Vercel</a>.
+ </footer>
+</div>
+<div id="toast"></div>
+
+<script>
+const NAV=[
+ ["Accueil","🏠"],["Vie scolaire","📋"],["Notes","📊"],
+ ["Messagerie","✉️"],["Emploi du temps","🗓️"],
+ ["Cahier de textes","📚"],["Manuels et ressources","📖"],
+ ["Formulaires et sondages","📝"],["Cloud","☁️"],
+ ["Cloud local","💾"],["Mes applis","▦"],
+ ["Amis","👥"],["Paramètres","⚙️"]
+];
+
+let data=null;
+let current="Accueil";
+let installPrompt=null;
+let selectedApp="Docs";
+let localData=JSON.parse(localStorage.getItem("ultra_cloud")||"{}");
+
+const LOCAL_APPS=["Docs","Sheets","Slides","Keeps","Calendar","Forms","Tasks"];
+const LOCAL_ICONS=["📄","📊","📽️","📌","📅","📝","☑️"];
+
+function toast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;
+ t.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display="none",2600);
+}
+
+async function loadData(){
+ const r=await fetch("/api/data",{cache:"no-store"});
+ if(!r.ok)throw Error("Serveur indisponible");
+ const json=await r.json();
+ if(!json.success||!json.demo)throw Error("Données invalides");
+ data=json;
+}
+
+async function login(){
+ await loadData();
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ renderNav();
+ navigate("Accueil");
+}
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const u=document.getElementById("username").value.trim();
+ const p=document.getElementById("password").value;
+ if(u!=="guest"||p!=="secret"){
+  document.getElementById("loginError").textContent="Identifiants incorrects.";
+  return;
+ }
+ try{
+  await login();
+ }catch(error){
+  document.getElementById("loginError").textContent=error.message;
+ }
+});
+
+function logout(){
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("username").value="";
+ document.getElementById("password").value="";
+ data=null;
+ current="Accueil";
+ showInstall();
+}
+
+function renderNav(){
+ const make=()=>NAV.map(([name,icon])=>
+ `<button class="nav ${current===name?"active":""}" onclick="navigate('${name}')">
+ <span class="navicon">${icon}</span><span>${name}</span></button>`
+ ).join("");
+ document.getElementById("sidebar").innerHTML=
+ '<div class="navlabel">Espace scolaire</div>'+make();
+ document.getElementById("mobilebar").innerHTML=
+ NAV.map(([name,icon])=>
+ `<button onclick="navigate('${name}')"><b>${icon}</b>${name}</button>`
+ ).join("");
+}
+
+function heading(title,subtitle){
+ return `<h1>${title}</h1><div class="subtitle">${subtitle||"EcoleDirecte Plus Ultra · 1.1.0"}</div>`;
+}
+
+function navigate(page){
+ current=page;
+ renderNav();
+ const restricted=["Manuels et ressources","Amis"];
+ if(restricted.includes(page)){
+  document.getElementById("content").innerHTML=
+  heading(page)+`<div class="glass card" style="text-align:center;padding:45px 20px">
+  <div style="font-size:42px">🔒</div>
+  <h2>Page indisponible</h2>
+  <p>Cette page n'est pas disponible avec le compte de test.</p>
+  </div>`;
+  return;
+ }
+ const pages={
+ "Accueil":homePage,
+ "Vie scolaire":lifePage,
+ "Notes":notesPage,
+ "Messagerie":messagesPage,
+ "Emploi du temps":schedulePage,
+ "Cahier de textes":homeworkPage,
+ "Formulaires et sondages":formsPage,
+ "Cloud":cloudPage,
+ "Cloud local":localCloudPage,
+ "Mes applis":appsPage,
+ "Paramètres":settingsPage
+ };
+ document.getElementById("content").innerHTML=pages[page]();
+}
+
+function homePage(){
+ return heading("Bonjour ! 👋","Bienvenue dans ton espace scolaire.")+
+ `<div class="grid">
+  <div class="glass card"><div class="small">Moyenne générale</div>
+   <div class="stat">${data.average}<span class="small"> / 20</span></div>
+   <span class="tag green">Démonstration</span>
+  </div>
+  <div class="glass card"><div class="small">Devoirs</div>
+   <div class="stat">${data.homework.length}</div><span class="small">À préparer</span>
+  </div>
+  <div class="glass card"><div class="small">Dernière note</div>
+   <div class="stat">${data.notes[0].grade}/20</div>
+   <span class="small">${data.notes[0].subject}</span>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="glass card"><h2>🗓️ Emploi du temps</h2>
+   ${data.timetable.slice(0,3).map(c=>`
+    <div class="item"><div><b>${c.time}</b><div class="small">${c.subject}</div></div>
+    <span class="tag">${c.room}</span></div>`).join("")}
+   <button class="btn secondary" onclick="navigate('Emploi du temps')">Tout voir</button>
+  </div>
+  <div class="glass card"><h2>📚 Cahier de textes</h2>
+   ${data.homework.slice(0,3).map(d=>`
+    <div class="item"><div><b>${d.subject}</b>
+    <div class="small">${d.description}</div></div>
+    <span class="tag orange">${d.date}</span></div>`).join("")}
+   <button class="btn secondary" onclick="navigate('Cahier de textes')">Tout voir</button>
+  </div>
+ </div>
+ <div class="glass card"><h2>📌 Widgets de l'établissement</h2>
+ <p class="small">Les widgets officiels de l'établissement seront disponibles après une intégration autorisée.</p>
+ <div class="grid">
+  <div class="glass card">📢<b> Actualités</b><p class="small">Aucune actualité réelle.</p></div>
+  <div class="glass card">📋<b> Informations</b><p class="small">Mode démonstration.</p></div>
+  <div class="glass card">✉️<b> Messages</b><p class="small">${data.messages.length} messages fictifs.</p></div>
+ </div></div>`;
+}
+
+function notesPage(){
+ const notes=data.notes;
+ let average=0,streak=0,max=0;
+ notes.forEach(n=>{
+  const next=(average*streak+n.grade*n.coefficient)/(streak+n.coefficient);
+  if(streak===0||next>average)streak++;
+  else streak=0;
+  average=next;
+  max=Math.max(max,streak);
+ });
+ return heading("Notes","Résultats et progression scolaire.")+
+ `<div class="glass card streak">
+  <div class="flame">🔥</div>
+  <div class="small">SCORE DE STREAK</div>
+  <div class="stat">${streak} 🔥</div>
+  <p>Notes consécutives faisant augmenter la moyenne.</p>
+  <div class="small">Streak maximum : ${max}</div>
+ </div>
+ <div class="glass card"><h2>Moyenne générale</h2>
+ <div class="stat">${data.average}/20</div>
+ <div class="progress"><span style="width:${data.average/20*100}%"></span></div>
+ </div>
+ <div class="glass card"><h2>Dernières notes</h2>
+ <table><thead><tr><th>Matière</th><th>Note</th><th>Coef.</th><th>Date</th></tr></thead>
+ <tbody>${notes.map(n=>`<tr><td>${n.subject}</td><td><b>${n.grade}/${n.outOf}</b></td><td>${n.coefficient}</td><td>${n.date}</td></tr>`).join("")}</tbody>
+ </table></div>`;
+}
+
+function lifePage(){
+ return heading("Vie scolaire","Absences, retards et punitions.")+
+ `<div class="grid">
+ ${["Absence","Retard","Punition"].map(type=>`
+ <div class="glass card"><div class="small">${type}s</div>
+ <div class="stat">${data.schoolLife.filter(x=>x.type===type).length}</div></div>`).join("")}
+ </div>
+ <div class="glass card"><h2>Historique</h2>
+ ${data.schoolLife.map(v=>`
+ <div class="item"><div><b>${v.type}</b>
+ <div class="small">${v.description}</div></div>
+ <span class="tag">${v.date}</span></div>`).join("")}
+ </div>`;
+}
+
+function schedulePage(){
+ return heading("Emploi du temps","Cours de démonstration.")+
+ `<div class="glass card"><h2>📅 Emploi du temps</h2>
+ ${data.timetable.map(c=>`
+ <div class="day"><b>${c.time}</b>
+ <div class="lesson"><b>${c.subject}</b>
+ <div class="small">${c.teacher} · Salle ${c.room}</div></div></div>`).join("")}
+ </div>`;
+}
+
+function homeworkPage(){
+ return heading("Cahier de textes","Devoirs et prochaines évaluations.")+
+ `<div class="glass card"><h2>📚 Travail à faire</h2>
+ ${data.homework.map(d=>`
+ <div class="item"><div><b>${d.subject}</b>
+ <div class="small">${d.description}</div></div>
+ <span class="tag orange">${d.date}</span></div>`).join("")}
+ </div>
+ <div class="glass card"><h2>🔔 Prochaines évaluations</h2>
+ ${data.evaluations.map(e=>`
+ <div class="item"><b>${e.subject} · ${e.description}</b>
+ <span class="tag">${e.date}</span></div>`).join("")}
+ </div>`;
+}
+
+function messagesPage(){
+ return heading("Messagerie","Boîte de réception de démonstration.")+
+ `<div class="glass card"><h2>✉️ Messages</h2>
+ ${data.messages.map(m=>`
+ <div class="item"><div><b>${m.sender}</b>
+ <div class="small">${m.subject}</div></div>
+ <span class="tag">${m.date}</span></div>`).join("")}
+ <p class="small">L'envoi et la réception réels ne sont pas activés.</p>
+ </div>`;
+}
+
+function formsPage(){
+ return heading("Formulaires et sondages","Espace des formulaires scolaires.")+
+ `<div class="glass card"><h2>📝 Formulaires disponibles</h2>
+ <p>Quel thème préfères-tu pour le prochain événement ?</p>
+ <select class="field" id="poll">
+ <option>Sport</option><option>Culture</option><option>Musique</option>
+ </select>
+ <button class="btn" onclick="toast('Réponse de démonstration enregistrée localement.')">Valider</button>
+ </div>`;
+}
+
+function cloudPage(){
+ return heading("Cloud","Cloud EcoleDirecte.")+
+ `<div class="glass card" style="text-align:center">
+ <div style="font-size:42px">☁️</div>
+ <h2>Cloud EcoleDirecte non connecté</h2>
+ <p class="small">Le Cloud original n'est pas accessible dans cette version.</p>
+ <button class="btn" onclick="navigate('Cloud local')">Ouvrir Cloud local</button>
+ </div>`;
+}
+
+function localCloudPage(){
+ return heading("Cloud local","Tes documents restent enregistrés dans ce navigateur.")+
+ `<div class="grid">
+ ${LOCAL_APPS.map((app,i)=>`
+ <button class="glass card" style="text-align:left;color:var(--text)"
+ onclick="openLocal('${app}')">
+ <div style="font-size:28px">${LOCAL_ICONS[i]}</div>
+ <b>${app}</b><div class="small">Ouvrir</div></button>`).join("")}
+ </div>
+ <div class="glass card" id="editor">
+ <h2>📄 Docs</h2>
+ <input class="field" id="docTitle" placeholder="Nom du document">
+ <textarea class="field" id="docText" style="min-height:180px" placeholder="Écris ici..."></textarea>
+ <button class="btn" onclick="saveLocal()">Enregistrer</button>
+ <div id="savedDocs" class="small" style="margin-top:15px"></div>
+ </div>`;
+}
+
+function openLocal(app){
+ selectedApp=app;
+ const i=LOCAL_APPS.indexOf(app);
+ document.getElementById("editor").innerHTML=`
+ <h2>${LOCAL_ICONS[i]} ${app}</h2>
+ <p class="small">Application locale de démonstration.</p>
+ <input class="field" id="docTitle" placeholder="Nom">
+ <textarea class="field" id="docText" style="min-height:180px" placeholder="Contenu..."></textarea>
+ <button class="btn" onclick="saveLocal()">Enregistrer</button>
+ <div id="savedDocs" class="small" style="margin-top:15px"></div>`;
+ renderSaved();
+}
+
+function saveLocal(){
+ const title=document.getElementById("docTitle").value.trim();
+ const content=document.getElementById("docText").value;
+ if(!title)return toast("Donne un nom à ton document.");
+ if(!localData[selectedApp])localData[selectedApp]=[];
+ localData[selectedApp].push({title,content,date:new Date().toLocaleDateString()});
+ localStorage.setItem("ultra_cloud",JSON.stringify(localData));
+ toast("Document enregistré 💾");
+ renderSaved();
+}
+
+function renderSaved(){
+ const target=document.getElementById("savedDocs");
+ if(!target)return;
+ const docs=localData[selectedApp]||[];
+ target.innerHTML="<b>Mes éléments</b><br>"+(docs.length?
+ docs.map((d,i)=>`
+ <div class="item">
+ <button class="btn secondary" onclick="loadLocal(${i})">${escapeHTML(d.title)}</button>
+ <button class="btn danger" onclick="deleteLocal(${i})">Supprimer</button>
+ </div>`).join(""):"Aucun document.");
+}
+
+function loadLocal(i){
+ const d=localData[selectedApp][i];
+ document.getElementById("docTitle").value=d.title;
+ document.getElementById("docText").value=d.content;
+}
+
+function deleteLocal(i){
+ if(!confirm("Supprimer cet élément ?"))return;
+ localData[selectedApp].splice(i,1);
+ localStorage.setItem("ultra_cloud",JSON.stringify(localData));
+ renderSaved();
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function appsPage(){
+ return heading("Mes applis","Tes applications.")+
+ `<div class="grid">
+ ${["Cloud local","Messagerie","Notes","Emploi du temps","Cahier de textes","Paramètres"].map((a,i)=>`
+ <button class="glass card" style="text-align:left;color:var(--text)"
+ onclick="navigate('${a}')">
+ <div style="font-size:27px">${["💾","✉️","📊","🗓️","📚","⚙️"][i]}</div><b>${a}</b>
+ </button>`).join("")}
+ </div>`;
+}
+
+function getFriendCode(){
+ let code=localStorage.getItem("ultra_friend");
+ if(!code){
+  code="ULTRA-"+Math.random().toString(36).substring(2,8).toUpperCase();
+  localStorage.setItem("ultra_friend",code);
+ }
+ return code;
+}
+
+function settingsPage(){
+ return heading("Paramètres","Personnalise ton application.")+
+ `<div class="glass card">
+ <h2>🌍 Langue</h2>
+ <select class="field" id="language" onchange="saveSetting('language',this.value)">
+ <option value="fr">Français</option>
+ <option value="de">Deutsch</option>
+ <option value="en">English</option>
+ </select>
+ <h2>🎨 Apparence</h2>
+ <select class="field" id="theme" onchange="setTheme(this.value)">
+ <option value="light">Clair</option>
+ <option value="dark">Sombre</option>
+ </select>
+ <h2>🔤 Police</h2>
+ <select class="field" id="font" onchange="setFont(this.value)">
+ <option value="Arial">Arial</option>
+ <option value="Oswald">Oswald</option>
+ <option value="OpenDyslexic">OpenDyslexic</option>
+ </select>
+ </div>
+ <div class="glass card">
+ <h2>👥 Mode Ami</h2>
+ <p class="small">Code ami local de démonstration.</p>
+ <div class="row between"><b>${getFriendCode()}</b>
+ <button class="btn secondary" onclick="copyFriend()">Copier</button></div>
+ <p class="small">Les invitations et les duels nécessitent un service de comptes partagé. Ce code local ne permet pas encore de retrouver d'autres élèves.</p>
+ </div>
+ <div class="glass card">
+ <h2>📱 Installation</h2>
+ <button class="btn secondary" onclick="showInstall(true)">Afficher la proposition</button>
+ </div>
+ <div class="glass card">
+ <h2>ℹ️ À propos</h2>
+ <b>EcoleDirecte Plus Ultra</b>
+ <p class="small">Version 1.1.0 · Prototype</p>
+ <button class="btn danger" onclick="logout()">Se déconnecter</button>
+ </div>`;
+}
+
+function saveSetting(key,value){
+ localStorage.setItem("ultra_"+key,value);
+ toast("Paramètre enregistré.");
+}
+
+function setTheme(value){
+ document.body.classList.toggle("dark",value==="dark");
+ localStorage.setItem("ultra_theme",value);
+}
+
+function setFont(value){
+ const fonts={
+ Arial:"Arial,sans-serif",
+ Oswald:"'Oswald',Arial,sans-serif",
+ OpenDyslexic:"'OpenDyslexic',Arial,sans-serif"
+ };
+ document.documentElement.style.setProperty("--font",fonts[value]);
+ localStorage.setItem("ultra_font",value);
+}
+
+function copyFriend(){
+ const code=getFriendCode();
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(code).then(()=>toast("Code copié !"));
+ }else toast(code);
+}
+
+function restoreSettings(){
+ setTheme(localStorage.getItem("ultra_theme")||"light");
+ setFont(localStorage.getItem("ultra_font")||"Arial");
+}
+
+function showInstall(force=false){
+ if(localStorage.getItem("ultra_installed")==="true")return;
+ if(localStorage.getItem("ultra_never")==="true"&&!force)return;
+ if(localStorage.getItem("ultra_answered")==="true"&&!force)return;
+ document.getElementById("installModal").classList.remove("hidden");
+}
+
+async function answerInstall(yes){
+ if(document.getElementById("neverInstall").checked){
+  localStorage.setItem("ultra_never","true");
+ }
+ localStorage.setItem("ultra_answered","true");
+ document.getElementById("installModal").classList.add("hidden");
+ if(yes){
+  if(installPrompt){
+   installPrompt.prompt();
+   const result=await installPrompt.userChoice;
+   if(result.outcome==="accepted"){
+    localStorage.setItem("ultra_installed","true");
+   }
+   installPrompt=null;
+  }else{
+   toast("Installation non disponible sur ce navigateur.");
+  }
+ }
+}
+
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ installPrompt=event;
+});
+
+window.addEventListener("appinstalled",()=>{
+ localStorage.setItem("ultra_installed","true");
+ localStorage.setItem("ultra_answered","true");
+});
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("/sw.js").catch(console.error);
+ });
+}
+
+restoreSettings();
+showInstall();
+</script>
+</body>
+</html>
