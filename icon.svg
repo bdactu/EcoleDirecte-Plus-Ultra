@@ -1,0 +1,8 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#f5c400"/>
+  <rect x="75" y="75" width="362" height="362" rx="75" fill="#202124"/>
+  <text x="256" y="310" text-anchor="middle"
+        font-family="Arial" font-size="145"
+        font-weight="900" fill="#f5c400">ED+</text>
+</svg>
