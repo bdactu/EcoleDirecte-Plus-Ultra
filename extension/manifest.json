@@ -2,14 +2,13 @@
 {
   "manifest_version": 3,
   "name": "EcoleDirecte Plus Ultra",
-  "version": "1.0.0",
-  "description": "Passerelle locale pour EcoleDirecte Plus Ultra.",
-  "permissions": [
-    "storage"
-  ],
+  "version": "1.1.0",
+  "description": "Passerelle entre Ultra et EcoleDirecte.",
+  "permissions": ["storage"],
   "host_permissions": [
     "https://www.ecoledirecte.com/*",
-    "https://ecoledirecte.com/*"
+    "https://ecoledirecte.com/*",
+    "https://*.vercel.app/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -18,11 +17,10 @@
     {
       "matches": [
         "https://www.ecoledirecte.com/*",
-        "https://ecoledirecte.com/*"
+        "https://ecoledirecte.com/*",
+        "https://*.vercel.app/*"
       ],
-      "js": [
-        "content.js"
-      ],
+      "js": ["content.js"],
       "run_at": "document_idle"
     }
   ],
