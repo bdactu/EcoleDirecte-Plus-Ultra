@@ -1,0 +1,32 @@
+
+{
+  "manifest_version": 3,
+  "name": "EcoleDirecte Plus Ultra",
+  "version": "1.0.0",
+  "description": "Passerelle locale pour EcoleDirecte Plus Ultra.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.ecoledirecte.com/*",
+    "https://ecoledirecte.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.ecoledirecte.com/*",
+        "https://ecoledirecte.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "EcoleDirecte Plus Ultra"
+  }
+}
