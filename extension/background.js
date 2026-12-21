@@ -2,26 +2,24 @@
 "use strict";
 
 chrome.runtime.onInstalled.addListener(() => {
-  console.log("EcoleDirecte Plus Ultra : extension installée.");
+  console.log("Ultra 1.1.0 installé.");
 });
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || typeof message.type !== "string") {
-    sendResponse({ success: false, error: "Message invalide." });
-    return;
-  }
+chrome.runtime.onMessage.addListener(
+  (message, sender, sendResponse) => {
 
-  if (message.type === "ULTRA_STATUS") {
+    if (message?.type === "ULTRA_PING") {
+      sendResponse({
+        success: true,
+        extension: "EcoleDirecte Plus Ultra",
+        version: "1.1.0"
+      });
+      return;
+    }
+
     sendResponse({
-      success: true,
-      installed: true,
-      version: chrome.runtime.getManifest().version
+      success: false,
+      error: "Commande inconnue."
     });
-    return;
   }
-
-  sendResponse({
-    success: false,
-    error: "Action non disponible."
-  });
-});
+);
